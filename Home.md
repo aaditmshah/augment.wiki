@@ -1,1 +1,1 @@
-Welcome to the augment wiki!
+1. [Getting Started](https://github.com/javascript/augment/wiki/Getting-Started "Getting Started · javascript/augment Wiki")
