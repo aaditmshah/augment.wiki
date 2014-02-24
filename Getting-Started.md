@@ -51,11 +51,11 @@ As you can see `Shape` inherits from `Object.prototype` while `Circle` and `Rect
 var circle = new Shape.Circle(0, 0, 10);
 var rectangle = new Shape.Rectangle(0, 0, 8, 6);
 
-alert(circle instanceof Shape);              // true
+alert(Shape.isPrototypeOf(circle));          // true
 alert(circle instanceof Shape.Circle);       // true
 alert(circle.area());                        // 314.1592653589793
 
-alert(rectangle instanceof Shape);           // true
+alert(Shape.isPrototypeOf(rectangle));       // true
 alert(rectangle instanceof Shape.Rectangle); // true
 alert(rectangle.area());                     // 48.0
 ```
