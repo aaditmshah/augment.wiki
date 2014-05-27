@@ -8,39 +8,39 @@ Although `augment` is a simple seven line function it is packed with features. I
 We'll start with the type signature of `augment`:
 
 ```javascript
-augment :: Function | Object // Take a base class constructor or prototype
-        -> Function          // Take the definition of the new class or prototype
-        -> ...               // Take a bunch of other optional arguments
+augment :: Function | Object // A base class constructor or prototype
+        -> Function          // The definition of the new class or prototype
+        -> ...               // A bunch of other optional arguments
         -> Function | Object // Return a new class or prototype
 ```
 
 Now we'll use `augment` to create a simple `Shape` data type:
 
 ```javascript
+var extend = augment.extend;
+
 var Shape = augment(Object, function () {
-    this.Circle = augment(this, function () {
-        this.constructor = function (x, y, r) {
+    this.Circle = extend(this, {
+        constructor: function (x, y, r) {
             this.x = x;
             this.y = y;
             this.r = r;
-        };
-
-        this.area = function () {
+        },
+        area: function () {
             return Math.PI * this.r * this.r;
-        };
+        }
     });
 
-    this.Rectangle = augment(this, function () {
-        this.constructor = function (x1, y1, x2, y2) {
+    this.Rectangle = extend(this, {
+        constructor: function (x1, y1, x2, y2) {
             this.x1 = x1;
             this.y1 = y1;
             this.x2 = x2;
             this.y2 = y2;
-        };
-
-        this.area = function () {
+        },
+        area: function () {
             return Math.abs((this.x2 - this.x1) * (this.y2 - this.y1));
-        };
+        }
     });
 });
 ```
