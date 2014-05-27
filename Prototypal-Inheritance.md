@@ -18,30 +18,30 @@ function constructor(args, base) {
 The `instance` prototype has two helper functions, `is` and `create`, which correspond to the `instanceof` and `new` operators respectively. So let's begin with prototypal inheritance. We'll create the same algebraic data types as we did in [Getting Started](https://github.com/javascript/augment/wiki/Getting-Started):
 
 ```javascript
+var extend = augment.extend;
+
 var shape = augment(instance, function () {
-    this.circle = augment(this, function () {
-        this.init = function (x, y, r) {
+    this.circle = extend(this, {
+        init: function (x, y, r) {
             this.x = x;
             this.y = y;
             this.r = r;
-        };
-
-        this.area = function () {
+        },
+        area: function () {
             return Math.PI * this.r * this.r;
-        };
+        }
     });
 
-    this.rectangle = augment(this, function () {
-        this.init = function (x1, y1, x2, y2) {
+    this.rectangle = extend(this, function () {
+        init: function (x1, y1, x2, y2) {
             this.x1 = x1;
             this.y1 = y1;
             this.x2 = x2;
             this.y2 = y2;
-        };
-
-        this.area = function () {
+        },
+        area: function () {
             return Math.abs((this.x2 - this.x1) * (this.y2 - this.y1));
-        };
+        }
     });
 });
 ```
