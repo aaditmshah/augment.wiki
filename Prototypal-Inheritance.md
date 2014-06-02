@@ -7,7 +7,7 @@ var instance = {
     },
     create: function () {
         return augment(this, constructor, arguments);
-    };
+    }
 };
 
 function constructor(args, base) {
@@ -32,7 +32,7 @@ var shape = augment(instance, function () {
         }
     });
 
-    this.rectangle = extend(this, function () {
+    this.rectangle = extend(this, {
         init: function (x1, y1, x2, y2) {
             this.x1 = x1;
             this.y1 = y1;
